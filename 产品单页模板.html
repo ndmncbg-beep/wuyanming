@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aluminum Die Casting Parts | NINGBO TARGET</title>
+    <meta
+      name="description"
+      content="OEM aluminum die casting parts product page template for Ningbo Target Machinery Co., Ltd."
+    />
+    <style>
+      :root {
+        --red: #df1f1f;
+        --yellow: #f5b400;
+        --ink: #242424;
+        --muted: #6f7378;
+        --line: #e7e3dc;
+        --paper: #fbfaf7;
+        --white: #ffffff;
+        --steel: #f1f3f4;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; height: auto; }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+        padding: 12px clamp(18px, 5vw, 64px);
+        background: rgba(251, 250, 247, 0.9);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+      }
+
+      .logo {
+        width: 150px;
+        display: block;
+      }
+
+      .nav {
+        display: flex;
+        gap: 22px;
+        color: #393939;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 4px;
+        color: #141414;
+        background: var(--yellow);
+        font-weight: 900;
+      }
+
+      .button.dark {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      .page {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: clamp(28px, 4vw, 56px);
+        width: min(1440px, 100%);
+        margin: 0 auto;
+        padding: clamp(28px, 4vw, 58px) clamp(18px, 5vw, 64px);
+      }
+
+      .main {
+        min-width: 0;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.9fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: center;
+        padding: clamp(28px, 5vw, 60px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(255,255,255,0.94), rgba(255,255,255,0.76)),
+          var(--white);
+        box-shadow: 0 24px 70px rgba(36,36,36,0.08);
+      }
+
+      .eyebrow {
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 10px 0 16px;
+        font-size: clamp(42px, 6vw, 78px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 680px;
+        color: #4d4f52;
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.72;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .hero-image {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        background: var(--steel);
+      }
+
+      .quick-facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .quick-facts div {
+        min-height: 78px;
+        padding: 14px;
+        border-radius: 6px;
+        background: var(--steel);
+      }
+
+      .quick-facts strong {
+        display: block;
+        font-size: 22px;
+      }
+
+      .section {
+        margin-top: 22px;
+        padding: clamp(24px, 4vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .section h2 {
+        margin: 0 0 14px;
+        font-size: clamp(26px, 3vw, 42px);
+        line-height: 1.08;
+      }
+
+      .section p {
+        color: var(--muted);
+        line-height: 1.76;
+      }
+
+      .visual-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.92fr);
+        gap: clamp(18px, 3vw, 34px);
+        align-items: center;
+      }
+
+      .visual-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--steel);
+      }
+
+      .visual-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        min-height: 100%;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+
+      .list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 0;
+        margin: 18px 0 0;
+        list-style: none;
+      }
+
+      .list li {
+        position: relative;
+        padding: 13px 14px 13px 34px;
+        border-radius: 6px;
+        background: var(--steel);
+        color: #4b4f54;
+        line-height: 1.5;
+      }
+
+      .list li::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 20px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--yellow);
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .spec-table th {
+        width: 32%;
+        background: var(--steel);
+      }
+
+      .process {
+        counter-reset: step;
+        display: grid;
+        gap: 12px;
+      }
+
+      .process div {
+        counter-increment: step;
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .process div::before {
+        content: counter(step, decimal-leading-zero);
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 8px;
+        color: var(--white);
+        background: var(--ink);
+        font-weight: 900;
+      }
+
+      .side {
+        position: relative;
+      }
+
+      .ip-card {
+        position: sticky;
+        top: 100px;
+        display: grid;
+        gap: 16px;
+        padding: 18px;
+        border: 1px solid rgba(255,255,255,0.62);
+        border-radius: 8px;
+        background:
+          linear-gradient(145deg, rgba(255,255,255,0.9), rgba(255,255,255,0.64)),
+          rgba(255,255,255,0.72);
+        box-shadow: 0 24px 70px rgba(26, 26, 26, 0.16);
+        backdrop-filter: blur(24px) saturate(150%);
+      }
+
+      .ip-photo-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--steel);
+      }
+
+      .ip-photo {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .status-badge {
+        position: absolute;
+        left: 14px;
+        bottom: 14px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        color: var(--ink);
+        background: rgba(245,180,0,0.94);
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .ip-card h2 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.12;
+      }
+
+      .ip-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .ip-points {
+        display: grid;
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .ip-points li {
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: rgba(241,243,244,0.9);
+        color: #45494d;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .quote-box {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 8px;
+        color: var(--white);
+        background: linear-gradient(135deg, rgba(36,36,36,0.98), rgba(36,36,36,0.84));
+      }
+
+      .quote-box p {
+        color: #e2e2e2;
+      }
+
+      .inquiry-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .inquiry-form label {
+        display: grid;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .inquiry-form .full,
+      .inquiry-form button {
+        grid-column: 1 / -1;
+      }
+
+      .inquiry-form input,
+      .inquiry-form textarea {
+        width: 100%;
+        border: 1px solid #d9d5ce;
+        border-radius: 4px;
+        padding: 12px;
+        font: inherit;
+        background: #fff;
+      }
+
+      @media (max-width: 1120px) {
+        .page,
+        .hero,
+        .visual-split {
+          grid-template-columns: 1fr;
+        }
+
+        .ip-card {
+          position: static;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .topbar {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .nav {
+          order: 3;
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        .grid,
+        .list,
+        .quick-facts,
+        .inquiry-form {
+          grid-template-columns: 1fr;
+        }
+
+        .section,
+        .hero {
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="本地浏览页面.html">
+        <img class="logo" src="public/assets/ningbo-target-logo.png" alt="NINGBO TARGET logo" />
+      </a>
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#specifications">Specifications</a>
+        <a href="#process">Process</a>
+        <a href="#quote">Quote</a>
+      </nav>
+      <a class="button" href="#quote">Get a Quote</a>
+    </header>
+
+    <div class="page">
+      <main class="main">
+        <section class="hero" id="overview">
+          <div>
+            <span class="eyebrow">OEM product detail template</span>
+            <h1>Aluminum Die Casting Parts</h1>
+            <p class="lead">
+              Custom aluminum die casting parts for overseas B2B buyers who need drawing-based production, practical
+              quality control, export packaging, and clear RFQ communication.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#quote">Send Drawing</a>
+              <a class="button dark" href="#specifications">View Specifications</a>
+            </div>
+          </div>
+          <div>
+            <img
+              class="hero-image"
+              src="public/assets/ai-premium-die-casting-hero.png"
+              alt="Custom aluminum die casting parts sample"
+            />
+            <div class="quick-facts">
+              <div><strong>OEM</strong><span>Drawing based</span></div>
+              <div><strong>2018</strong><span>Founded</span></div>
+              <div><strong>Global</strong><span>Export support</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="visual-split">
+            <div>
+              <span class="eyebrow">Buyer value</span>
+              <h2>Built for RFQs that need clarity before production</h2>
+              <p>
+                This template keeps the content focused on what importers, OEM manufacturers, contractors, and dealers
+                care about: material, tolerance, finish, quantity, delivery market, inspection expectations, and project
+                risk.
+              </p>
+              <ul class="list">
+                <li>OEM/ODM customization from drawings or samples</li>
+                <li>Die casting with secondary machining support</li>
+                <li>Surface finishing and packing requirements reviewed before quotation</li>
+                <li>Clear communication for overseas buyers</li>
+                <li>Quality checks before export shipment</li>
+                <li>No fake certificates, cases, or customer claims</li>
+              </ul>
+            </div>
+            <div class="visual-card">
+              <img
+                src="public/assets/ai-quality-inspection.png"
+                alt="NINGBO TARGET quality inspection for aluminum die casting parts"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="specifications">
+          <span class="eyebrow">Specifications</span>
+          <h2>Product information template</h2>
+          <table class="spec-table">
+            <tr>
+              <th>Product Name</th>
+              <td>Aluminum Die Casting Parts</td>
+            </tr>
+            <tr>
+              <th>Material</th>
+              <td>Aluminum alloys, zinc alloys, or project-specific material by drawing requirement.</td>
+            </tr>
+            <tr>
+              <th>Process</th>
+              <td>Die casting, trimming, CNC machining, deburring, inspection, packing.</td>
+            </tr>
+            <tr>
+              <th>Surface Finish</th>
+              <td>As-cast, polishing, coating, painting, anodizing, or other finish after confirmation.</td>
+            </tr>
+            <tr>
+              <th>Applications</th>
+              <td>Machinery parts, equipment housings, brackets, fittings, outdoor hardware, custom assemblies.</td>
+            </tr>
+            <tr>
+              <th>RFQ Information Needed</th>
+              <td>Drawing, material, quantity, tolerance, finish, destination country, packing requirement.</td>
+            </tr>
+          </table>
+        </section>
+
+        <section class="section">
+          <span class="eyebrow">Applications</span>
+          <h2>Common use cases</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Industrial Equipment</h3>
+              <p>Custom housings, fittings, covers, and structural parts for equipment manufacturers.</p>
+            </article>
+            <article class="card">
+              <h3>Machinery Assemblies</h3>
+              <p>Components made to drawing for assembly projects that need repeatable dimensions.</p>
+            </article>
+            <article class="card">
+              <h3>Outdoor Hardware</h3>
+              <p>Parts planned around use environment, finish, packaging, and export delivery.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="process">
+          <span class="eyebrow">OEM process</span>
+          <h2>From drawing review to delivery</h2>
+          <div class="process">
+            <div>
+              <section>
+                <h3>Send drawing or sample</h3>
+                <p>Share 2D/3D drawings, sample photos, material, quantity, and target application.</p>
+              </section>
+            </div>
+            <div>
+              <section>
+                <h3>Confirm production route</h3>
+                <p>Review casting, machining, surface finish, inspection points, and packaging requirements.</p>
+              </section>
+            </div>
+            <div>
+              <section>
+                <h3>Quotation and production</h3>
+                <p>Quote after key requirements are clear, then coordinate production, inspection, and shipment.</p>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="quote">
+          <span class="eyebrow">Get a quote</span>
+          <h2>Send project details</h2>
+          <p>
+            This form is a front-end template. Before publishing, connect it to your email, CRM, or form backend.
+          </p>
+          <form class="inquiry-form">
+            <label>Name<input placeholder="Your name" /></label>
+            <label>Email<input type="email" placeholder="name@company.com" /></label>
+            <label>Country<input placeholder="United States" /></label>
+            <label>WhatsApp<input placeholder="+1 ..." /></label>
+            <label class="full">Product Requirement<input placeholder="Aluminum die casting parts, drawing available..." /></label>
+            <label class="full">Drawing / File Upload<input type="file" /></label>
+            <label class="full">Message<textarea rows="5" placeholder="Material, quantity, surface finish, delivery market..."></textarea></label>
+            <button class="button" type="button">Send Inquiry</button>
+          </form>
+        </section>
+      </main>
+
+      <aside class="side" aria-label="Founder contact card">
+        <div class="ip-card">
+          <div class="ip-photo-wrap">
+            <img class="ip-photo" src="public/assets/ai-founder-branded-rfq.png" alt="Founder RFQ support with NINGBO TARGET branding" />
+            <span class="status-badge">Founder RFQ Support</span>
+          </div>
+          <div>
+            <span class="eyebrow">Talk to a real supplier</span>
+            <h2>Send your drawing. We review the project before quoting.</h2>
+          </div>
+          <p>
+            For custom metal parts, clear early communication reduces mistakes. Send material, quantity, tolerance,
+            finish, and destination market for a more useful RFQ discussion.
+          </p>
+          <ul class="ip-points">
+            <li>Drawing-based OEM/ODM support</li>
+            <li>Export project communication</li>
+            <li>Quality and packing requirements reviewed before production</li>
+          </ul>
+          <div class="quote-box">
+            <strong>Need a fast review?</strong>
+            <p>Email and WhatsApp are placeholders until your final contact details are confirmed.</p>
+            <a class="button" href="#quote">Send Drawing Now</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

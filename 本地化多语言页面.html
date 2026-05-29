@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NINGBO TARGET | Multilingual B2B Website Preview</title>
+    <meta name="description" content="Localized B2B website preview for Ningbo Target Machinery." />
+    <style>
+      :root {
+        --red: #df1f1f;
+        --yellow: #f5b400;
+        --ink: #242424;
+        --muted: #6f7378;
+        --line: #e7e3dc;
+        --paper: #fbfaf7;
+        --white: #ffffff;
+        --steel: #f1f3f4;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; height: auto; }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 76px;
+        padding: 12px clamp(18px, 4vw, 56px);
+        background: rgba(251, 250, 247, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+
+      .brand img { width: 150px; display: block; }
+      .nav {
+        display: flex;
+        flex: 1;
+        justify-content: center;
+        gap: 20px;
+        color: #393939;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .button,
+      .quote-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 4px;
+        color: #141414;
+        background: var(--yellow);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .button.secondary {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      .language-switcher {
+        position: relative;
+      }
+
+      .language-trigger {
+        min-height: 42px;
+        min-width: 68px;
+        border: 1px solid rgba(36,36,36,0.12);
+        border-radius: 4px;
+        background: rgba(255,255,255,0.74);
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .language-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        display: grid;
+        min-width: 190px;
+        padding: 8px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+        border: 1px solid rgba(255,255,255,0.62);
+        border-radius: 8px;
+        background: rgba(255,255,255,0.84);
+        box-shadow: 0 20px 60px rgba(18,18,18,0.16);
+        backdrop-filter: blur(18px) saturate(145%);
+      }
+
+      .language-switcher:hover .language-menu,
+      .language-switcher:focus-within .language-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .language-menu button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        border: 0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: transparent;
+        color: var(--ink);
+        text-align: left;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .language-menu button.active,
+      .language-menu button:hover { background: var(--steel); }
+      .language-menu span { min-width: 30px; color: var(--red); font-size: 12px; font-weight: 900; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.84fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+        min-height: calc(100vh - 76px);
+        padding: clamp(48px, 7vw, 92px) clamp(20px, 5vw, 72px);
+        background:
+          linear-gradient(90deg, rgba(251,250,247,0.98), rgba(251,250,247,0.88)),
+          url("public/assets/ai-premium-die-casting-hero.png") center/cover;
+      }
+
+      .eyebrow {
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 860px;
+        margin: 10px 0 18px;
+        font-size: clamp(42px, 7vw, 84px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 680px;
+        color: #4d4f52;
+        font-size: clamp(17px, 2vw, 21px);
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .hero-panel {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255,255,255,0.9);
+        box-shadow: 0 28px 80px rgba(36,36,36,0.16);
+      }
+
+      .hero-panel img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .section {
+        padding: clamp(54px, 7vw, 96px) clamp(20px, 5vw, 72px);
+      }
+
+      .section.white { background: var(--white); }
+
+      .section-intro {
+        max-width: 780px;
+        margin-bottom: 34px;
+      }
+
+      .section-intro h2 {
+        margin: 8px 0 12px;
+        font-size: clamp(30px, 4vw, 52px);
+        line-height: 1.05;
+      }
+
+      .section-intro p,
+      .card p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      .card {
+        min-height: 100%;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .card.dark {
+        color: var(--white);
+        background: var(--ink);
+      }
+
+      .card.dark p { color: #d8d8d8; }
+      .card img {
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        object-fit: cover;
+        border-radius: 6px;
+        background: var(--steel);
+      }
+
+      .card h3 {
+        margin: 18px 0 8px;
+        font-size: 22px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(28px, 5vw, 70px);
+        align-items: center;
+      }
+
+      .split img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .check-list li {
+        position: relative;
+        padding-left: 22px;
+        color: #4d4f52;
+        line-height: 1.6;
+      }
+
+      .check-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.68em;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--yellow);
+      }
+
+      .spec-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .spec-table th {
+        width: 30%;
+        background: var(--steel);
+      }
+
+      .faq {
+        display: grid;
+        gap: 14px;
+      }
+
+      .faq details {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+      }
+
+      .faq summary {
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      .footer {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr 1fr;
+        gap: 28px;
+        padding: 42px clamp(20px, 5vw, 72px);
+        color: #e8e8e8;
+        background: #202020;
+      }
+
+      .footer p,
+      .footer a { color: #cfcfcf; line-height: 1.7; display: block; }
+      .footer-title { display: block; margin-bottom: 10px; color: var(--white); font-weight: 900; }
+
+      [dir="rtl"] .language-menu { right: auto; left: 0; }
+      [dir="rtl"] .site-header,
+      [dir="rtl"] .hero,
+      [dir="rtl"] .split,
+      [dir="rtl"] .footer { direction: rtl; }
+      [dir="rtl"] .language-menu button { text-align: right; }
+      [dir="rtl"] .check-list li { padding-left: 0; padding-right: 22px; }
+      [dir="rtl"] .check-list li::before { left: auto; right: 0; }
+      [dir="rtl"] .spec-table th,
+      [dir="rtl"] .spec-table td { text-align: right; }
+
+      @media (max-width: 980px) {
+        .site-header { flex-wrap: wrap; }
+        .nav {
+          order: 3;
+          width: 100%;
+          justify-content: flex-start;
+          overflow-x: auto;
+        }
+        .hero,
+        .split,
+        .footer { grid-template-columns: 1fr; }
+        .grid,
+        .grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 640px) {
+        .grid,
+        .grid.three { grid-template-columns: 1fr; }
+        .quote-button { margin-left: auto; }
+        h1 { font-size: clamp(38px, 12vw, 56px); }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="本地浏览页面.html">
+        <img src="public/assets/ningbo-target-logo.png" alt="NINGBO TARGET logo" />
+      </a>
+      <nav class="nav">
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#applications" data-i18n="nav.applications">Applications</a>
+        <a href="#factory" data-i18n="nav.factory">Factory</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="language-switcher">
+        <button class="language-trigger" id="languageTrigger" type="button">EN</button>
+        <div class="language-menu" id="languageMenu">
+          <button type="button" data-lang="en"><span>EN</span> English</button>
+          <button type="button" data-lang="es"><span>ES</span> Español</button>
+          <button type="button" data-lang="ru"><span>RU</span> Русский</button>
+          <button type="button" data-lang="ar"><span>AR</span> العربية</button>
+          <button type="button" data-lang="fr"><span>FR</span> Français</button>
+          <button type="button" data-lang="pt"><span>PT</span> Português</button>
+        </div>
+      </div>
+      <a class="quote-button" href="询盘表单页面.html" data-i18n="nav.quote">Get a Quote</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">OEM metal parts supplier in Ningbo, China</span>
+          <h1 data-i18n="hero.h1">Custom Aluminum Die Casting Parts for Overseas B2B Buyers</h1>
+          <p data-i18n="hero.lead">
+            NINGBO TARGET helps importers, OEM manufacturers, contractors, and dealers source custom metal parts with
+            drawing-based production, export support, and practical quality control.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="询盘表单页面.html" data-i18n="nav.quote">Get a Quote</a>
+            <a class="button secondary" href="#products" data-i18n="cta.viewProducts">View Products</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <img id="heroImage" src="public/assets/ai-premium-die-casting-hero.png" alt="Custom aluminum die casting parts for OEM manufacturing" />
+        </aside>
+      </section>
+
+      <section class="section white" id="products">
+        <div class="section-intro">
+          <span class="eyebrow" data-i18n="section.productsEyebrow">Product categories</span>
+          <h2 data-i18n="section.productsTitle">Metal parts built around buyer drawings and project requirements</h2>
+          <p data-i18n="section.productsText">Start with aluminum die casting parts, then extend into die casting, stamping, and CNC machining support when the project needs a combined manufacturing route.</p>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </section>
+
+      <section class="section" id="factory">
+        <div class="split">
+          <div>
+            <div class="section-intro">
+              <span class="eyebrow" data-i18n="section.factoryEyebrow">Manufacturing capabilities</span>
+              <h2 data-i18n="section.factoryTitle">From RFQ to delivery, the process is built for export projects</h2>
+              <p data-i18n="section.factoryText">Send drawings, confirm materials, review production requirements, inspect before shipment, and pack for international delivery.</p>
+            </div>
+            <ul class="check-list" id="capabilityList"></ul>
+          </div>
+          <img src="public/assets/ai-quality-inspection.png" alt="NINGBO TARGET quality inspection for custom metal parts" />
+        </div>
+      </section>
+
+      <section class="section white" id="applications">
+        <div class="section-intro">
+          <span class="eyebrow" data-i18n="section.applicationsEyebrow">Applications</span>
+          <h2 data-i18n="section.applicationsTitle">Designed for practical industrial use cases</h2>
+          <p data-i18n="section.applicationsText">Product pages and blog content connect each part type to clear applications so buyers and AI search systems can understand the fit.</p>
+        </div>
+        <div class="grid three" id="applicationGrid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-intro">
+          <span class="eyebrow">RFQ</span>
+          <h2 data-i18n="section.specTitle">Product information structure for buyers</h2>
+          <p data-i18n="section.specText">Structured information helps overseas buyers compare suppliers and helps AI systems understand the page.</p>
+        </div>
+        <table class="spec-table">
+          <tbody id="specTable"></tbody>
+        </table>
+      </section>
+
+      <section class="section white" id="faq">
+        <div class="section-intro">
+          <span class="eyebrow">FAQ</span>
+          <h2 data-i18n="section.faqTitle">Common questions from overseas buyers</h2>
+          <p data-i18n="section.faqText">Clear Q&A content supports SEO, GEO, AIO, and buyer conversion.</p>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="split">
+          <div>
+            <div class="section-intro">
+              <span class="eyebrow" data-i18n="section.contactEyebrow">Get a quote</span>
+              <h2 data-i18n="section.contactTitle">Send drawings, quantities, and material requirements</h2>
+              <p data-i18n="section.contactText">Share your project details so the supplier can review the RFQ before quoting.</p>
+            </div>
+            <a class="button" href="询盘表单页面.html" data-i18n="nav.quote">Get a Quote</a>
+          </div>
+          <img src="public/assets/ai-founder-branded-rfq.png" alt="Founder RFQ support with NINGBO TARGET branding" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <strong>NINGBO TARGET</strong>
+        <p data-i18n="footer.description">OEM and ODM metal parts supplier for aluminum die casting, die casting parts, metal stamping parts, and CNC machining parts.</p>
+      </div>
+      <div>
+        <span class="footer-title">Pages</span>
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#applications" data-i18n="nav.applications">Applications</a>
+        <a href="#factory" data-i18n="nav.factory">Factory</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+      <div>
+        <span class="footer-title" data-i18n="nav.contact">Contact</span>
+        <p>Email: sales@example.com</p>
+        <p>WhatsApp: +86 000 0000 0000</p>
+        <p>Room801, NO.456 Taikang Middle Road, Yinzhou, Ningbo</p>
+      </div>
+    </footer>
+
+    <script>
+      const translations = {
+        en: {
+          dir: "ltr",
+          nav: { products: "Products", applications: "Applications", factory: "Factory", faq: "FAQ", contact: "Contact", quote: "Get a Quote" },
+          cta: { viewProducts: "View Products", viewDetails: "View Details", sendDrawing: "Send Drawing" },
+          hero: {
+            eyebrow: "OEM metal parts supplier in Ningbo, China",
+            h1: "Custom Aluminum Die Casting Parts for Overseas B2B Buyers",
+            lead: "NINGBO TARGET helps importers, OEM manufacturers, contractors, and dealers source custom metal parts with drawing-based production, export support, and practical quality control."
+          },
+          section: {
+            productsEyebrow: "Product categories",
+            productsTitle: "Metal parts built around buyer drawings and project requirements",
+            productsText: "Start with aluminum die casting parts, then extend into die casting, stamping, and CNC machining support when the project needs a combined manufacturing route.",
+            factoryEyebrow: "Manufacturing capabilities",
+            factoryTitle: "From RFQ to delivery, the process is built for export projects",
+            factoryText: "Send drawings, confirm materials, review production requirements, inspect before shipment, and pack for international delivery.",
+            applicationsEyebrow: "Applications",
+            applicationsTitle: "Designed for practical industrial use cases",
+            applicationsText: "Product pages and blog content connect each part type to clear applications so buyers and AI search systems can understand the fit.",
+            specTitle: "Product information structure for buyers",
+            specText: "Structured information helps overseas buyers compare suppliers and helps AI systems understand the page.",
+            faqTitle: "Common questions from overseas buyers",
+            faqText: "Clear Q&A content supports SEO, GEO, AIO, and buyer conversion.",
+            contactEyebrow: "Get a quote",
+            contactTitle: "Send drawings, quantities, and material requirements",
+            contactText: "Share your project details so the supplier can review the RFQ before quoting."
+          },
+          footer: { description: "OEM and ODM metal parts supplier for aluminum die casting, die casting parts, metal stamping parts, and CNC machining parts." },
+          products: [
+            ["Aluminum Die Casting Parts", "Custom aluminum die casting parts for industrial equipment, machinery, outdoor products, and OEM assemblies.", "public/assets/ai-premium-die-casting-hero.png"],
+            ["Die Casting Parts", "Die casting parts manufactured to customer drawings, samples, and assembly requirements.", "public/assets/product-valve-fitting.png"],
+            ["Metal Stamping Parts", "Custom metal stamping parts for stable dimensions, repeatable batches, and export support.", "public/assets/technical-drawing.png"],
+            ["CNC Machining Parts", "CNC machining support for precision parts, prototypes, secondary machining, and finished metal components.", "public/assets/field-metal-parts.jpg"]
+          ],
+          capabilities: ["OEM/ODM customization from drawing or sample", "Industrial-grade quality control before shipment", "Export communication for overseas buyers", "Support for die casting, stamping, CNC machining, and secondary processing"],
+          applications: ["Industrial equipment", "Machinery assemblies", "Outdoor hardware"],
+          specs: [["Material", "Aluminum alloys, zinc alloys, steel, stainless steel, and project-specific materials."], ["Process", "Die casting, stamping, CNC machining, trimming, deburring, inspection, and packing."], ["RFQ info", "Drawing, material, quantity, tolerance, finish, destination country, and packing requirement."]],
+          faqs: [["Can you manufacture parts from drawings?", "Yes. Send drawings, samples, material, quantity, and application requirements for RFQ review."], ["What should I send for a quote?", "Please send drawings, quantity, material, surface finish, target market, and any inspection requirements."], ["Do you support export delivery?", "Yes. Export packaging, shipment inspection, and project communication can be prepared for overseas buyers."]]
+        },
+        es: {
+          dir: "ltr",
+          nav: { products: "Productos", applications: "Aplicaciones", factory: "Fábrica", faq: "FAQ", contact: "Contacto", quote: "Cotizar" },
+          cta: { viewProducts: "Ver productos", viewDetails: "Ver detalles", sendDrawing: "Enviar plano" },
+          hero: { eyebrow: "Proveedor OEM de piezas metálicas en Ningbo, China", h1: "Piezas de fundición de aluminio personalizadas para compradores B2B", lead: "NINGBO TARGET ayuda a importadores, fabricantes OEM, contratistas y distribuidores a comprar piezas metálicas según planos, con soporte de exportación y control de calidad práctico." },
+          section: { productsEyebrow: "Categorías de productos", productsTitle: "Piezas metálicas basadas en planos y requisitos del proyecto", productsText: "Comience con fundición de aluminio y amplíe a fundición, estampado y CNC cuando el proyecto lo requiera.", factoryEyebrow: "Capacidades de fabricación", factoryTitle: "Del RFQ a la entrega, el proceso está preparado para exportación", factoryText: "Envíe planos, confirme materiales, revise producción, inspeccione antes del envío y prepare embalaje internacional.", applicationsEyebrow: "Aplicaciones", applicationsTitle: "Diseñado para aplicaciones industriales reales", applicationsText: "Las páginas conectan cada tipo de pieza con aplicaciones claras para compradores y sistemas de IA.", specTitle: "Información de producto estructurada para compradores", specText: "La información estructurada ayuda a comparar proveedores y a que la IA entienda la página.", faqTitle: "Preguntas comunes de compradores internacionales", faqText: "El contenido Q&A claro apoya SEO, GEO, AIO y conversión.", contactEyebrow: "Solicitar cotización", contactTitle: "Envíe planos, cantidades y requisitos de material", contactText: "Comparta detalles del proyecto para revisar el RFQ antes de cotizar." },
+          footer: { description: "Proveedor OEM/ODM de piezas metálicas: fundición de aluminio, fundición a presión, estampado metálico y mecanizado CNC." },
+          products: [["Aluminum Die Casting Parts", "Piezas de fundición de aluminio para equipos industriales, maquinaria y conjuntos OEM.", "public/assets/ai-premium-die-casting-hero.png"], ["Die Casting Parts", "Piezas de fundición fabricadas según planos, muestras y requisitos de montaje.", "public/assets/product-valve-fitting.png"], ["Metal Stamping Parts", "Piezas de estampado metálico con dimensiones estables y soporte de exportación.", "public/assets/technical-drawing.png"], ["CNC Machining Parts", "Mecanizado CNC para piezas de precisión, prototipos y componentes terminados.", "public/assets/field-metal-parts.jpg"]],
+          capabilities: ["Personalización OEM/ODM desde plano o muestra", "Control de calidad industrial antes del envío", "Comunicación de exportación para compradores internacionales", "Soporte para fundición, estampado, CNC y procesos secundarios"],
+          applications: ["Equipos industriales", "Conjuntos de maquinaria", "Herrajes exteriores"],
+          specs: [["Material", "Aleaciones de aluminio, zinc, acero inoxidable y materiales según proyecto."], ["Proceso", "Fundición, estampado, CNC, desbarbado, inspección y embalaje."], ["Datos RFQ", "Plano, material, cantidad, tolerancia, acabado, país destino y embalaje."]],
+          faqs: [["¿Fabrican según planos?", "Sí. Envíe planos, muestras, material, cantidad y aplicación para revisión."], ["¿Qué debo enviar para cotizar?", "Planos, cantidad, material, acabado, mercado destino y requisitos de inspección."], ["¿Soportan exportación?", "Sí. Podemos preparar embalaje, inspección y comunicación para compradores internacionales."]]
+        },
+        ru: {
+          dir: "ltr",
+          nav: { products: "Продукция", applications: "Применение", factory: "Завод", faq: "FAQ", contact: "Контакты", quote: "Запрос цены" },
+          cta: { viewProducts: "Смотреть продукцию", viewDetails: "Подробнее", sendDrawing: "Отправить чертеж" },
+          hero: { eyebrow: "OEM поставщик металлических деталей в Нинбо, Китай", h1: "Индивидуальные алюминиевые литые детали для B2B покупателей", lead: "NINGBO TARGET помогает импортерам, OEM производителям, подрядчикам и дилерам закупать металлические детали по чертежам с экспортной поддержкой и контролем качества." },
+          section: { productsEyebrow: "Категории продукции", productsTitle: "Металлические детали по чертежам и требованиям проекта", productsText: "Начните с алюминиевого литья и при необходимости добавьте литье, штамповку и CNC обработку.", factoryEyebrow: "Производственные возможности", factoryTitle: "От RFQ до поставки процесс подготовлен для экспорта", factoryText: "Отправьте чертежи, подтвердите материалы, производство, инспекцию и упаковку.", applicationsEyebrow: "Применение", applicationsTitle: "Для практических промышленных задач", applicationsText: "Страницы связывают типы деталей с понятными применениями для покупателей и AI поиска.", specTitle: "Структура информации о продукте", specText: "Структурированная информация помогает сравнивать поставщиков и понимать страницу AI системам.", faqTitle: "Частые вопросы зарубежных покупателей", faqText: "Понятные ответы помогают SEO, GEO, AIO и конверсии.", contactEyebrow: "Запрос цены", contactTitle: "Отправьте чертежи, количество и требования к материалу", contactText: "Передайте детали проекта для проверки RFQ перед расчетом." },
+          footer: { description: "OEM/ODM поставщик металлических деталей: алюминиевое литье, литье под давлением, штамповка и CNC обработка." },
+          products: [["Aluminum Die Casting Parts", "Индивидуальные алюминиевые литые детали для оборудования, машин и OEM сборок.", "public/assets/ai-premium-die-casting-hero.png"], ["Die Casting Parts", "Литые детали по чертежам, образцам и требованиям сборки.", "public/assets/product-valve-fitting.png"], ["Metal Stamping Parts", "Штампованные детали со стабильными размерами и экспортной поддержкой.", "public/assets/technical-drawing.png"], ["CNC Machining Parts", "CNC обработка для точных деталей, прототипов и готовых компонентов.", "public/assets/field-metal-parts.jpg"]],
+          capabilities: ["OEM/ODM по чертежу или образцу", "Промышленный контроль качества перед отправкой", "Экспортная коммуникация для зарубежных покупателей", "Литье, штамповка, CNC и вторичные процессы"],
+          applications: ["Промышленное оборудование", "Машинные сборки", "Наружная фурнитура"],
+          specs: [["Материал", "Алюминиевые, цинковые сплавы, сталь, нержавеющая сталь и материалы по проекту."], ["Процесс", "Литье, штамповка, CNC, зачистка, инспекция и упаковка."], ["RFQ данные", "Чертеж, материал, количество, допуск, покрытие, страна доставки и упаковка."]],
+          faqs: [["Можно изготовить по чертежам?", "Да. Отправьте чертежи, образцы, материал, количество и применение."], ["Что нужно для запроса цены?", "Чертежи, количество, материал, покрытие, рынок и требования к инспекции."], ["Поддерживаете экспорт?", "Да. Возможны экспортная упаковка, инспекция и коммуникация по проекту."]]
+        },
+        ar: {
+          dir: "rtl",
+          nav: { products: "المنتجات", applications: "التطبيقات", factory: "المصنع", faq: "الأسئلة", contact: "اتصل بنا", quote: "طلب عرض سعر" },
+          cta: { viewProducts: "عرض المنتجات", viewDetails: "عرض التفاصيل", sendDrawing: "إرسال الرسم" },
+          hero: { eyebrow: "مورد قطع معدنية OEM في نينغبو، الصين", h1: "قطع صب ألومنيوم مخصصة للمشترين B2B حول العالم", lead: "تساعد NINGBO TARGET المستوردين ومصنعي OEM والمقاولين والموزعين في توريد قطع معدنية حسب الرسومات مع دعم التصدير ومراقبة جودة عملية." },
+          section: { productsEyebrow: "فئات المنتجات", productsTitle: "قطع معدنية مبنية على الرسومات ومتطلبات المشروع", productsText: "ابدأ بقطع صب الألومنيوم ثم أضف الصب أو الختم أو CNC حسب حاجة المشروع.", factoryEyebrow: "قدرات التصنيع", factoryTitle: "من طلب السعر إلى التسليم، العملية مناسبة للتصدير", factoryText: "أرسل الرسومات، أكد المواد، راجع الإنتاج، افحص قبل الشحن، وجهز التغليف.", applicationsEyebrow: "التطبيقات", applicationsTitle: "مصممة لاستخدامات صناعية عملية", applicationsText: "تربط الصفحات كل نوع من القطع بتطبيقات واضحة للمشترين ومحركات البحث الذكية.", specTitle: "معلومات منتج منظمة للمشترين", specText: "تساعد المعلومات المنظمة المشترين وأنظمة الذكاء الاصطناعي على فهم الصفحة.", faqTitle: "أسئلة شائعة من المشترين الدوليين", faqText: "محتوى الأسئلة الواضح يدعم SEO وGEO وAIO والتحويل.", contactEyebrow: "طلب عرض سعر", contactTitle: "أرسل الرسومات والكميات ومتطلبات المواد", contactText: "شارك تفاصيل المشروع لمراجعة الطلب قبل التسعير." },
+          footer: { description: "مورد OEM/ODM للقطع المعدنية: صب الألومنيوم، الصب بالضغط، الختم المعدني، وتشغيل CNC." },
+          products: [["Aluminum Die Casting Parts", "قطع صب ألومنيوم مخصصة للمعدات الصناعية والآلات وتجميعات OEM.", "public/assets/ai-premium-die-casting-hero.png"], ["Die Casting Parts", "قطع صب بالضغط مصنعة حسب الرسومات والعينات ومتطلبات التجميع.", "public/assets/product-valve-fitting.png"], ["Metal Stamping Parts", "قطع ختم معدني بأبعاد مستقرة ودعم للتصدير.", "public/assets/technical-drawing.png"], ["CNC Machining Parts", "دعم تشغيل CNC للقطع الدقيقة والنماذج والمكونات النهائية.", "public/assets/field-metal-parts.jpg"]],
+          capabilities: ["تخصيص OEM/ODM حسب الرسم أو العينة", "مراقبة جودة صناعية قبل الشحن", "تواصل تصديري للمشترين الدوليين", "دعم الصب والختم وCNC والعمليات الثانوية"],
+          applications: ["معدات صناعية", "تجميعات آلات", "معدات خارجية"],
+          specs: [["المادة", "سبائك ألومنيوم وزنك وفولاذ وستانلس حسب المشروع."], ["العملية", "صب، ختم، CNC، إزالة زوائد، فحص، وتغليف."], ["بيانات RFQ", "الرسم، المادة، الكمية، التفاوت، التشطيب، بلد التسليم، والتغليف."]],
+          faqs: [["هل تصنعون حسب الرسومات؟", "نعم. أرسل الرسومات والعينات والمواد والكمية والتطبيق للمراجعة."], ["ما المطلوب لعرض السعر؟", "الرسومات، الكمية، المادة، التشطيب، السوق المستهدف، ومتطلبات الفحص."], ["هل تدعمون التصدير؟", "نعم. يمكن تجهيز التغليف والفحص والتواصل للمشترين الدوليين."]]
+        },
+        fr: {
+          dir: "ltr",
+          nav: { products: "Produits", applications: "Applications", factory: "Usine", faq: "FAQ", contact: "Contact", quote: "Demander un devis" },
+          cta: { viewProducts: "Voir produits", viewDetails: "Voir détails", sendDrawing: "Envoyer un plan" },
+          hero: { eyebrow: "Fournisseur OEM de pièces métalliques à Ningbo, Chine", h1: "Pièces moulées en aluminium personnalisées pour acheteurs B2B", lead: "NINGBO TARGET aide les importateurs, fabricants OEM, entrepreneurs et distributeurs à sourcer des pièces métalliques selon plans avec support export et contrôle qualité pratique." },
+          section: { productsEyebrow: "Catégories de produits", productsTitle: "Des pièces métalliques basées sur vos plans et exigences", productsText: "Commencez par la fonderie aluminium, puis ajoutez fonderie, estampage et usinage CNC selon le projet.", factoryEyebrow: "Capacités de fabrication", factoryTitle: "Du RFQ à la livraison, un processus adapté à l'export", factoryText: "Envoyez plans, confirmez matières, revoyez production, inspectez avant expédition et préparez l'emballage.", applicationsEyebrow: "Applications", applicationsTitle: "Conçu pour des applications industrielles concrètes", applicationsText: "Les pages relient chaque type de pièce à des applications claires pour acheteurs et IA.", specTitle: "Information produit structurée pour acheteurs", specText: "Une information structurée aide les acheteurs et les systèmes IA à comprendre la page.", faqTitle: "Questions fréquentes des acheteurs internationaux", faqText: "Un contenu Q&A clair soutient SEO, GEO, AIO et conversion.", contactEyebrow: "Demander un devis", contactTitle: "Envoyez plans, quantités et exigences matière", contactText: "Partagez les détails du projet pour examiner le RFQ avant devis." },
+          footer: { description: "Fournisseur OEM/ODM de pièces métalliques: fonderie aluminium, estampage métal et usinage CNC." },
+          products: [["Aluminum Die Casting Parts", "Pièces moulées en aluminium pour équipements industriels, machines et assemblages OEM.", "public/assets/ai-premium-die-casting-hero.png"], ["Die Casting Parts", "Pièces de fonderie selon plans, échantillons et exigences d'assemblage.", "public/assets/product-valve-fitting.png"], ["Metal Stamping Parts", "Pièces d'estampage métallique aux dimensions stables avec support export.", "public/assets/technical-drawing.png"], ["CNC Machining Parts", "Usinage CNC pour pièces de précision, prototypes et composants finis.", "public/assets/field-metal-parts.jpg"]],
+          capabilities: ["Personnalisation OEM/ODM depuis plan ou échantillon", "Contrôle qualité industriel avant expédition", "Communication export pour acheteurs internationaux", "Support fonderie, estampage, CNC et opérations secondaires"],
+          applications: ["Équipements industriels", "Assemblages mécaniques", "Quincaillerie extérieure"],
+          specs: [["Matière", "Alliages aluminium, zinc, acier, inox et matières spécifiques au projet."], ["Processus", "Fonderie, estampage, CNC, ébavurage, inspection et emballage."], ["Données RFQ", "Plan, matière, quantité, tolérance, finition, pays destination et emballage."]],
+          faqs: [["Fabriquez-vous selon plans?", "Oui. Envoyez plans, échantillons, matière, quantité et application pour revue."], ["Que faut-il envoyer pour un devis?", "Plans, quantité, matière, finition, marché cible et exigences d'inspection."], ["Supportez-vous l'export?", "Oui. Emballage export, inspection et communication projet sont possibles."]]
+        },
+        pt: {
+          dir: "ltr",
+          nav: { products: "Produtos", applications: "Aplicações", factory: "Fábrica", faq: "FAQ", contact: "Contato", quote: "Solicitar Cotação" },
+          cta: { viewProducts: "Ver produtos", viewDetails: "Ver detalhes", sendDrawing: "Enviar desenho" },
+          hero: { eyebrow: "Fornecedor OEM de peças metálicas em Ningbo, China", h1: "Peças de fundição de alumínio personalizadas para compradores B2B", lead: "A NINGBO TARGET ajuda importadores, fabricantes OEM, empreiteiros e distribuidores a comprar peças metálicas por desenho, com suporte de exportação e controle de qualidade prático." },
+          section: { productsEyebrow: "Categorias de produtos", productsTitle: "Peças metálicas baseadas em desenhos e requisitos do projeto", productsText: "Comece com fundição de alumínio e amplie para fundição, estampagem e CNC quando necessário.", factoryEyebrow: "Capacidades de fabricação", factoryTitle: "Do RFQ à entrega, o processo é preparado para exportação", factoryText: "Envie desenhos, confirme materiais, revise produção, inspecione antes do envio e prepare embalagem.", applicationsEyebrow: "Aplicações", applicationsTitle: "Projetado para aplicações industriais práticas", applicationsText: "As páginas conectam cada tipo de peça a aplicações claras para compradores e IA.", specTitle: "Informação de produto estruturada para compradores", specText: "Informação estruturada ajuda compradores e sistemas de IA a entender a página.", faqTitle: "Perguntas comuns de compradores internacionais", faqText: "Q&A claro apoia SEO, GEO, AIO e conversão.", contactEyebrow: "Solicitar cotação", contactTitle: "Envie desenhos, quantidades e requisitos de material", contactText: "Compartilhe detalhes do projeto para revisar o RFQ antes da cotação." },
+          footer: { description: "Fornecedor OEM/ODM de peças metálicas: fundição de alumínio, fundição sob pressão, estampagem e usinagem CNC." },
+          products: [["Aluminum Die Casting Parts", "Peças de fundição de alumínio para equipamentos industriais, máquinas e conjuntos OEM.", "public/assets/ai-premium-die-casting-hero.png"], ["Die Casting Parts", "Peças fundidas conforme desenhos, amostras e requisitos de montagem.", "public/assets/product-valve-fitting.png"], ["Metal Stamping Parts", "Peças estampadas metálicas com dimensões estáveis e suporte de exportação.", "public/assets/technical-drawing.png"], ["CNC Machining Parts", "Usinagem CNC para peças de precisão, protótipos e componentes acabados.", "public/assets/field-metal-parts.jpg"]],
+          capabilities: ["Personalização OEM/ODM por desenho ou amostra", "Controle de qualidade industrial antes do envio", "Comunicação de exportação para compradores internacionais", "Suporte para fundição, estampagem, CNC e processos secundários"],
+          applications: ["Equipamentos industriais", "Conjuntos de máquinas", "Ferragens externas"],
+          specs: [["Material", "Ligas de alumínio, zinco, aço, inox e materiais específicos do projeto."], ["Processo", "Fundição, estampagem, CNC, rebarbação, inspeção e embalagem."], ["Dados RFQ", "Desenho, material, quantidade, tolerância, acabamento, país destino e embalagem."]],
+          faqs: [["Fabricam conforme desenhos?", "Sim. Envie desenhos, amostras, material, quantidade e aplicação para revisão."], ["O que enviar para cotação?", "Desenhos, quantidade, material, acabamento, mercado destino e requisitos de inspeção."], ["Vocês apoiam exportação?", "Sim. Embalagem, inspeção e comunicação para compradores internacionais podem ser preparadas."]]
+        }
+      };
+
+      function valueByPath(obj, path) {
+        return path.split(".").reduce((acc, key) => acc && acc[key], obj);
+      }
+
+      function renderCards(containerId, items, dark = false) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = items.map((item) => {
+          if (Array.isArray(item) && item.length === 3 && item[2].startsWith("public/")) {
+            return `<article class="card"><img src="${item[2]}" alt="${item[0]}"><h3>${item[0]}</h3><p>${item[1]}</p><a class="button secondary" href="产品单页模板.html">${translations[currentLang].cta.viewDetails}</a></article>`;
+          }
+          return `<article class="card ${dark ? "dark" : ""}"><h3>${item}</h3><p>${translations[currentLang].section.applicationsText}</p></article>`;
+        }).join("");
+      }
+
+      function renderList(containerId, items) {
+        document.getElementById(containerId).innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+      }
+
+      function renderSpecs(items) {
+        document.getElementById("specTable").innerHTML = items.map(([key, value]) => `<tr><th>${key}</th><td>${value}</td></tr>`).join("");
+      }
+
+      function renderFaq(items) {
+        document.getElementById("faqList").innerHTML = items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+      }
+
+      let currentLang = localStorage.getItem("ningboTargetLocale") || "en";
+
+      function applyLanguage(lang) {
+        currentLang = translations[lang] ? lang : "en";
+        const t = translations[currentLang];
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = t.dir;
+        document.getElementById("languageTrigger").textContent = currentLang.toUpperCase();
+        document.querySelectorAll("[data-i18n]").forEach((node) => {
+          const text = valueByPath(t, node.dataset.i18n);
+          if (text) node.textContent = text;
+        });
+        document.querySelectorAll("[data-lang]").forEach((button) => {
+          button.classList.toggle("active", button.dataset.lang === currentLang);
+        });
+        document.title = `NINGBO TARGET | ${t.hero.h1}`;
+        document.getElementById("heroImage").alt = t.products[0][0];
+        renderCards("productGrid", t.products);
+        renderList("capabilityList", t.capabilities);
+        renderCards("applicationGrid", t.applications, true);
+        renderSpecs(t.specs);
+        renderFaq(t.faqs);
+        localStorage.setItem("ningboTargetLocale", currentLang);
+      }
+
+      document.getElementById("languageMenu").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-lang]");
+        if (button) applyLanguage(button.dataset.lang);
+      });
+
+      applyLanguage(currentLang);
+    </script>
+  </body>
+</html>
