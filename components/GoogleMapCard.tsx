@@ -8,7 +8,7 @@ type GoogleMapCardProps = {
 
 export function GoogleMapCard({
   address = defaultAddress,
-  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "YOUR_GOOGLE_MAPS_API_KEY",
+  apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
   zoom = 14
 }: GoogleMapCardProps) {
   const query = encodeURIComponent(address);
@@ -33,13 +33,17 @@ export function GoogleMapCard({
           title="Ningbo Target Machinery location map"
           loading="lazy"
           allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
           src={embedUrl}
         />
+        <span className="map-brand-badge">
+          <img src="/assets/brief/logo.png" alt="" />
+          <strong>Ningbo Target Machinery Co., Ltd.</strong>
+        </span>
       </div>
       <div className="map-actions">
         <span className="map-note">
-          Replace the placeholder key with a restricted Google Maps Embed API key before publishing.
+          Interactive Google Maps Embed API map. Restrict the browser key to this domain before publishing.
         </span>
         <a className="button secondary" href={directionsUrl} target="_blank" rel="noopener">
           Get Directions

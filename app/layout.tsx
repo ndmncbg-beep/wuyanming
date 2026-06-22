@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "NINGBO TARGET | OEM Aluminum Die Casting Parts Supplier",
+    title: "NINGBO TARGET | OEM Aluminum Die Casting Parts Manufacturer",
     description: site.description,
     url: site.url,
     siteName: site.brand,
-    images: ["/assets/field-metal-parts.jpg"],
+    images: ["/assets/brief/aluminum-die-casting-parts.jpg"],
     type: "website"
   }
 };

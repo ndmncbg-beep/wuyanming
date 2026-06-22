@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { SectionIntro } from "@/components/Section";
 import { site } from "@/lib/site";
 
@@ -13,9 +14,12 @@ export default function AboutPage() {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">About Ningbo Target</span>
-        <h1>OEM and ODM metal parts support for overseas buyers</h1>
-        <p>{site.name} serves importers, OEM manufacturers, contractors, and dealers with practical custom metal parts sourcing.</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">About Ningbo Target</span>
+          <h1>OEM and ODM metal parts support for overseas buyers</h1>
+          <p>{site.name} serves importers, OEM manufacturers, contractors, and dealers with practical custom metal parts sourcing.</p>
+        </div>
       </section>
       <section className="section white">
         <div className="split">
@@ -23,7 +27,7 @@ export default function AboutPage() {
             <SectionIntro
               eyebrow="Company profile"
               title="A focused B2B supplier for custom metal parts"
-              text="The current website uses verified brief information only: founded in 2018, based in Ningbo, focused on OEM/ODM metal parts, and serving major overseas markets."
+              text="The current website uses verified brief information only: founded in 2009, based in Ningbo, focused on OEM/ODM metal parts, and serving major overseas markets."
             />
             <ul className="check-list">
               <li>Company: {site.name}</li>
@@ -32,7 +36,7 @@ export default function AboutPage() {
               <li>Target markets: {site.markets}</li>
             </ul>
           </div>
-          <Image src="/assets/founder-portrait.jpg" alt="Founder portrait for Ningbo Target service commitment" width={720} height={900} />
+          <Image src="/assets/brief/factory-workshop.jpg" alt="Ningbo Target factory workshop" width={720} height={900} />
         </div>
       </section>
       <section className="section">

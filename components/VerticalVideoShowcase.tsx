@@ -34,7 +34,7 @@ export function VerticalVideoShowcase({
           muted
           playsInline
           preload="metadata"
-          poster="/assets/ai-premium-die-casting-hero.png"
+          poster="/assets/brief/aluminum-die-casting-parts.jpg"
         >
           Your browser does not support the video tag.
         </video>

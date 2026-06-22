@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { SectionIntro } from "@/components/Section";
 
 export const metadata: Metadata = {
@@ -21,13 +22,16 @@ export default function ApplicationsPage() {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">Applications</span>
-        <h1>Custom metal parts for practical industrial projects</h1>
-        <p>Application pages help buyers understand fit, reduce wrong inquiries, and support long-tail SEO/AIO discovery.</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">Applications</span>
+          <h1>Custom metal parts for practical industrial projects</h1>
+          <p>Application pages help buyers understand fit, reduce wrong inquiries, and support long-tail SEO/AIO discovery.</p>
+        </div>
       </section>
       <section className="section white">
         <div className="split">
-          <Image src="/assets/application-installation.jpg" alt="Metal part used in an outdoor installation application" width={760} height={560} />
+          <Image src="/assets/brief/aluminum-die-casting-parts.jpg" alt="Aluminum die casting parts for industrial applications" width={760} height={560} />
           <div>
             <SectionIntro
               eyebrow="Use cases"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { SectionIntro } from "@/components/Section";
 import { blogPosts } from "@/lib/site";
 
@@ -13,9 +14,12 @@ export default function BlogPage() {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">SEO resources</span>
-        <h1>Buyer-focused articles for SEO, AIO, and GEO visibility</h1>
-        <p>These initial topics are structured as future content briefs and can be expanded into full articles.</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">SEO resources</span>
+          <h1>Buyer-focused articles for SEO, AIO, and GEO visibility</h1>
+          <p>These initial topics are structured as future content briefs and can be expanded into full articles.</p>
+        </div>
       </section>
       <section className="section white">
         <SectionIntro
@@ -28,7 +32,7 @@ export default function BlogPage() {
             <article className="card" key={post.slug}>
               <h3>{post.title}</h3>
               <p>{post.excerpt}</p>
-              <Link className="button secondary" href="/contact">Discuss a Project</Link>
+              <Link className="button" href={`/blog/${post.slug}`}>View More</Link>
             </article>
           ))}
         </div>

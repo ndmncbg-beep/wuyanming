@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { InquiryForm } from "@/components/InquiryForm";
+import { BannerCarousel } from "@/components/BannerCarousel";
+import { B2BInquiryForm } from "@/components/B2BInquiryForm";
 import { SectionIntro } from "@/components/Section";
 import { getAlternates, isLocale, Locale, locales } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -39,35 +40,49 @@ export default async function ProductDetailPage({ params }: Props) {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">{t.nav.products}</span>
-        <h1>{product.name}</h1>
-        <p>{product.summary}</p>
-        <div className="hero-actions">
-          <Link className="button" href={`/${locale}/contact`}>{t.nav.quote}</Link>
-          <Link className="button secondary" href={`/${locale}/downloads`}>{t.labels.downloadCatalog}</Link>
-        </div>
-      </section>
-      <section className="section white">
-        <div className="split">
-          <Image src={baseProduct.image} alt={product.alt} width={860} height={620} />
-          <div>
-            <SectionIntro
-              eyebrow="RFQ information"
-              title={t.home.capabilityTitle}
-              text={t.home.capabilityText}
-            />
-            <ul className="check-list">
-              {baseProduct.capabilities.map((item) => <li key={item}>{item}</li>)}
-              <li>{baseProduct.materials}</li>
-              <li>{baseProduct.applications}</li>
-            </ul>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">{t.nav.products}</span>
+          <h1>{product.name}</h1>
+          <p>{product.summary}</p>
+          <div className="hero-actions">
+            <Link className="button" href={`/${locale}/contact`}>{t.nav.quote}</Link>
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="split">
-          <SectionIntro eyebrow={t.labels.quote} title={t.home.quoteTitle} text={t.home.quoteText} />
-          <InquiryForm compact />
+      <section className="section white">
+        <div className={`product-detail-layout product-detail-layout-single product-detail-${product.slug}`}>
+          <div className="product-detail-main">
+            <div className="product-visual">
+              <Image src={baseProduct.image} alt={product.alt} width={980} height={680} priority />
+            </div>
+            <div className="product-spec-block">
+              <SectionIntro
+                eyebrow="RFQ information"
+                title={t.home.capabilityTitle}
+                text={t.home.capabilityText}
+              />
+              <ul className="check-list">
+                {baseProduct.capabilities.map((item) => <li key={item}>{item}</li>)}
+                <li>{baseProduct.materials}</li>
+                <li>{baseProduct.applications}</li>
+              </ul>
+            </div>
+            <div className="product-info-grid">
+              <article className="card">
+                <h3>Manufacturing Route</h3>
+                <p>Send your drawing or sample. We review material, quantity, surface finish, inspection points, packaging, and delivery needs before quotation.</p>
+              </article>
+              <article className="card">
+                <h3>Buyer Fit</h3>
+                <p>Built for importers, OEM manufacturers, contractors, dealers, and overseas B2B buyers sourcing custom metal parts from China.</p>
+              </article>
+            </div>
+            <div className="product-form-panel">
+              <SectionIntro eyebrow={t.labels.quote} title={t.home.quoteTitle} text={t.home.quoteText} />
+              <B2BInquiryForm />
+            </div>
+          </div>
         </div>
       </section>
     </main>

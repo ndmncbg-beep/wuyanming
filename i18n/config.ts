@@ -1,18 +1,13 @@
-export const locales = ["en", "es", "ru", "ar", "fr", "pt"] as const;
+export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
 
 export const localeLabels: Record<Locale, string> = {
-  en: "English",
-  es: "Español",
-  ru: "Русский",
-  ar: "العربية",
-  fr: "Français",
-  pt: "Português"
+  en: "English"
 };
 
-export const rtlLocales: Locale[] = ["ar"];
+export const rtlLocales: Locale[] = [];
 
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);

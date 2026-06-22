@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   }
 
   const payload = {
+    recipientEmail: process.env.INQUIRY_RECEIVER_EMAIL || "kennyw@ningbotarget.com",
     name: String(body.name || "").trim(),
     email: String(body.email || "").trim(),
     phone: String(body.phone || "").trim(),
@@ -34,11 +35,15 @@ export async function POST(request: Request) {
   };
 
   if (process.env.INQUIRY_WEBHOOK_URL) {
-    await fetch(process.env.INQUIRY_WEBHOOK_URL, {
+    const response = await fetch(process.env.INQUIRY_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
+
+    if (!response.ok) {
+      return NextResponse.json({ ok: false, error: "Inquiry delivery failed" }, { status: 502 });
+    }
   }
 
   return NextResponse.json({ ok: true });

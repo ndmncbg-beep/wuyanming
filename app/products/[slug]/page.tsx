@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { InquiryForm } from "@/components/InquiryForm";
+import { BannerCarousel } from "@/components/BannerCarousel";
+import { B2BInquiryForm } from "@/components/B2BInquiryForm";
 import { SectionIntro } from "@/components/Section";
 import { faqs, products, site } from "@/lib/site";
 
@@ -38,12 +39,14 @@ export default async function ProductDetailPage({ params }: Props) {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="page-hero">
-        <span className="eyebrow">{product.kicker}</span>
-        <h1>{product.name}</h1>
-        <p>{product.summary}</p>
-        <div className="hero-actions">
-          <Link className="button" href="/contact">Get a Quote</Link>
-          <Link className="button secondary" href="/downloads">Download Catalog</Link>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">{product.kicker}</span>
+          <h1>{product.name}</h1>
+          <p>{product.summary}</p>
+          <div className="hero-actions">
+            <Link className="button" href="/contact">Get a Quote</Link>
+          </div>
         </div>
       </section>
 
@@ -102,9 +105,9 @@ export default async function ProductDetailPage({ params }: Props) {
           <SectionIntro
             eyebrow="Send drawing"
             title="Request a quote for custom parts"
-            text="Upload is presented as a front-end field. Connect it to your preferred form backend before production launch."
+            text="Submit your contact details and project requirement. Name, email, and phone are required before the inquiry is sent."
           />
-          <InquiryForm compact />
+          <B2BInquiryForm />
         </div>
       </section>
     </main>

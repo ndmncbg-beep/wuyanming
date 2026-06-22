@@ -26,7 +26,7 @@ export default function InquiryPage() {
         <div className="section-intro">
           <span>Get a quote</span>
           <h2>Required fields are marked clearly</h2>
-          <p>Email and phone are checked before submission.</p>
+          <p>Email and phone are checked before submission. A hidden anti-spam field helps block automated form abuse.</p>
         </div>
         <B2BInquiryForm />
       </section>

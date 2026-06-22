@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
+import { getBlogArticleSlugs } from "@/lib/blogArticles";
+import { getFactoryGallerySlugs } from "@/lib/factoryGallery";
 import { products, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/products", "/applications", "/about", "/factory", "/cases", "/blog", "/downloads", "/contact", "/inquiry"];
+  const routes = ["", "/products", "/about", "/factory", "/blog", "/contact", "/inquiry"];
   const productRoutes = products.map((product) => `/products/${product.slug}`);
-  return locales.flatMap((locale) =>
-    [...routes, ...productRoutes].map((route) => ({
+  const productGalleryRoutes = products.map((product) => `/products/${product.slug}/more`);
+  const factoryGalleryRoutes = getFactoryGallerySlugs().map((section) => `/factory/${section}`);
+  const blogArticleRoutes = getBlogArticleSlugs().map((slug) => `/blog/${slug}`);
+  const localizedRoutes = locales.flatMap((locale) =>
+    [...routes, ...productRoutes, ...productGalleryRoutes, ...factoryGalleryRoutes, ...blogArticleRoutes].map((route) => ({
       url: `${site.url}/${locale}${route}`,
       lastModified: new Date(),
       alternates: {
@@ -14,4 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     }))
   );
+
+  return [
+    ...localizedRoutes,
+    {
+      url: `${site.url}/landing/die-casting-parts`,
+      lastModified: new Date()
+    }
+  ];
 }

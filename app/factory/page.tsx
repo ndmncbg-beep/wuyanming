@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { SectionIntro } from "@/components/Section";
 
 export const metadata: Metadata = {
@@ -12,13 +13,16 @@ export default function FactoryPage() {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">Factory & quality</span>
-        <h1>Production capability should be shown with facts, not inflated claims</h1>
-        <p>Use this page to add verified workshop photos, equipment, inspection steps, certificates, and packaging details.</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">Factory & quality</span>
+          <h1>Production capability should be shown with facts, not inflated claims</h1>
+          <p>Use this page to add verified workshop photos, equipment, inspection steps, certificates, and packaging details.</p>
+        </div>
       </section>
       <section className="section white">
         <div className="split">
-          <Image src="/assets/field-metal-parts.jpg" alt="Finished metal parts prepared for project delivery" width={820} height={960} />
+          <Image src="/assets/brief/manufacturing-equipment.jpg" alt="Ningbo Target manufacturing equipment" width={820} height={960} />
           <div>
             <SectionIntro
               eyebrow="Quality-control structure"

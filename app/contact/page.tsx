@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { InquiryForm } from "@/components/InquiryForm";
-import { OpenStreetMapCard } from "@/components/OpenStreetMapCard";
+import { BannerCarousel } from "@/components/BannerCarousel";
+import { B2BInquiryForm } from "@/components/B2BInquiryForm";
 import { SectionIntro } from "@/components/Section";
 import { site } from "@/lib/site";
 
@@ -14,27 +14,44 @@ export default function ContactPage() {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">Contact</span>
-        <h1>Send drawings and request a quote</h1>
-        <p>Share your drawings, target quantity, material, surface finish, and destination market for a clearer quotation.</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">Contact</span>
+          <h1>Send drawings and request a quote</h1>
+          <p>Share your drawings, target quantity, material, surface finish, and destination market for a clearer quotation.</p>
+        </div>
       </section>
       <section className="section white">
-        <OpenStreetMapCard />
         <div className="split">
-          <div>
+          <div className="contact-info-card">
             <SectionIntro
               eyebrow="RFQ contact"
-              title="Contact details are placeholders until confirmed"
-              text="Replace the email, phone, WhatsApp, and address with verified company contact information before production launch."
+              title="Contact our sales team"
+              text="Send your drawings, quantity, material request, and destination market for quotation support."
             />
-            <ul className="check-list">
-              <li>Email: {site.email} (placeholder)</li>
-              <li>WhatsApp: {site.whatsapp} (placeholder)</li>
-              <li>Phone: {site.phone} (placeholder)</li>
-              <li>Address: {site.address}</li>
-            </ul>
+            <div className="contact-info-list">
+              <a href={`mailto:${site.email}`}>
+                <span>Email</span>
+                <strong>{site.email}</strong>
+              </a>
+              <a href={`https://wa.me/${site.whatsappDigits}`} target="_blank" rel="noreferrer">
+                <span>WhatsApp</span>
+                <strong>{site.whatsapp}</strong>
+              </a>
+              <a href={`tel:${site.phone.replace(/\s+/g, "")}`}>
+                <span>Phone</span>
+                <strong>{site.phone}</strong>
+              </a>
+              <div>
+                <span>Address</span>
+                <strong>{site.address}</strong>
+              </div>
+            </div>
+            <p className="response-note">
+              Response note: Our team will review your OEM/ODM metal parts project and reply with quotation support.
+            </p>
           </div>
-          <InquiryForm compact />
+          <B2BInquiryForm />
         </div>
       </section>
     </main>

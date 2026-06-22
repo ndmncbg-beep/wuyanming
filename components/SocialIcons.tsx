@@ -1,6 +1,7 @@
-import { socialLinks } from "@/lib/social";
+import type { ReactNode } from "react";
+import { SocialPlatform, socialLinks } from "@/lib/social";
 
-const icons = {
+const icons: Record<SocialPlatform, ReactNode> = {
   facebook: (
     <path d="M18.7 17.1h3.4l.5-4.1h-3.9v-2.6c0-1.2.3-2 2-2h2.1V4.8c-.4-.1-1.7-.2-3.1-.2-3.1 0-5.2 1.9-5.2 5.3V13H11v4.1h3.5v10.5h4.2V17.1Z" />
   ),
@@ -16,7 +17,14 @@ export function SocialIcons({ className = "" }: { className?: string }) {
   return (
     <div className={`social-icons ${className}`.trim()} aria-label="Social media links">
       {socialLinks.map((item) => (
-        <a key={item.platform} href={item.url} target="_blank" rel="noopener" aria-label={item.label} title={item.label}>
+        <a
+          key={item.platform}
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Follow us on ${item.label}`}
+          title={item.label}
+        >
           <svg viewBox="0 0 32 32" aria-hidden="true">
             {icons[item.platform]}
           </svg>

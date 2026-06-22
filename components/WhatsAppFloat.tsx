@@ -1,5 +1,7 @@
+import { site } from "@/lib/site";
+
 export function WhatsAppFloat({
-  phone = "8618612345678",
+  phone = site.whatsappDigits,
   text = "Hello, I am interested in your products. Please send me more details."
 }: {
   phone?: string;

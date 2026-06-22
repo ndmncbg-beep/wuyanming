@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { SectionIntro } from "@/components/Section";
 import { getAlternates, isLocale, Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
@@ -27,21 +28,24 @@ export default async function ProductsPage({ params }: Props) {
   return (
     <main>
       <section className="page-hero">
-        <span className="eyebrow">{t.nav.products}</span>
-        <h1>{t.pages.productsH1}</h1>
-        <p>{t.pages.productsLead}</p>
+        <BannerCarousel />
+        <div className="banner-copy">
+          <span className="eyebrow">{t.nav.products}</span>
+          <h1>{t.pages.productsH1}</h1>
+          <p>{t.pages.productsLead}</p>
+        </div>
       </section>
       <section className="section white">
         <SectionIntro eyebrow={t.labels.productCategories} title={t.home.productTitle} text={t.home.productText} />
         <div className="grid">
           {t.products.map((product, index) => (
-            <article className="card" key={product.slug}>
+            <article className={`card product-card-${product.slug}`} key={product.slug}>
               <Image src={baseProducts[index].image} alt={product.alt} width={520} height={360} />
               <h3>{product.name}</h3>
               <p>{product.summary}</p>
               <div className="card-actions">
                 <Link className="button secondary" href={`/${locale}/products/${product.slug}`}>{t.labels.viewDetails}</Link>
-                <Link className="button" href={`/${locale}/contact`}>{t.labels.sendDrawing}</Link>
+                <Link className="button" href={`/${locale}/products/${product.slug}/more`}>View More</Link>
               </div>
             </article>
           ))}

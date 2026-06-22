@@ -8,10 +8,10 @@ export function Footer({ locale = "en", messages }: { locale?: Locale; messages?
   const nav = messages
     ? [
         { label: messages.nav.home, href: `/${locale}` },
-        { label: messages.nav.products, href: `/${locale}/products` },
-        { label: messages.nav.applications, href: `/${locale}/applications` },
         { label: messages.nav.about, href: `/${locale}/about` },
+        { label: messages.nav.products, href: `/${locale}/products` },
         { label: messages.nav.factory, href: `/${locale}/factory` },
+        { label: messages.nav.blog, href: `/${locale}/blog` },
         { label: messages.nav.contact, href: `/${locale}/contact` }
       ]
     : [];
@@ -32,8 +32,9 @@ export function Footer({ locale = "en", messages }: { locale?: Locale; messages?
       </div>
       <div>
         <span className="footer-title">Contact</span>
-        <p>Email: {site.email} (placeholder)</p>
-        <p>WhatsApp: {site.whatsapp} (placeholder)</p>
+        <p>Contact: {site.contactName}</p>
+        <p>Email: {site.email}</p>
+        <p>Phone / WhatsApp: {site.whatsapp}</p>
         <p>{site.address}</p>
         <SocialIcons />
       </div>
