@@ -157,17 +157,20 @@ img {
   display: flex;
   flex: 1;
   justify-content: center;
-  gap: 22px;
+  gap: clamp(12px, 1.8vw, 26px);
   color: #393939;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
 }
 
 .nav > a,
 .nav-item > a {
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 4px;
+  line-height: 1;
 }
 
 .nav-item {
