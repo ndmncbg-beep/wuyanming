@@ -192,5 +192,11 @@ export const blogPosts = [
     title: "Quality Control Checklist for Custom Metal Parts Before Shipment",
     excerpt:
       "A buyer-friendly checklist covering dimensions, surface finish, inspection records, packaging, and shipment readiness."
+  },
+  {
+    slug: "how-to-prepare-rfq-custom-aluminum-die-casting-parts",
+    title: "How to Prepare an RFQ for Custom Aluminum Die Casting Parts",
+    excerpt:
+      "A practical RFQ preparation guide covering drawings, material, quantity, tolerances, surface finish, inspection, packaging, and shipment details."
   }
 ];

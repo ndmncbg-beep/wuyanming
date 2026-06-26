@@ -108,7 +108,7 @@ export function LocalizedSimplePage(kind: PageKind) {
             </>
           ) : kind === "blog" ? (
             <div className="grid three">
-              {blogPosts.slice(0, 3).map((post) => (
+              {blogPosts.map((post) => (
                 <article className="card" key={post.slug}>
                   <h3>{post.title}</h3>
                   <p>{post.excerpt}</p>
